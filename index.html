@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="nl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CanaryStays | Hotels Maspalomas - Selected by Stephan Kreuk | Work & Family Guide</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        ocean: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            900: '#0c4a6e',
+                        },
+                        sun: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .hero-bg {
+            background: linear-gradient(rgba(12, 74, 110, 0.45), rgba(12, 74, 110, 0.75)), url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- Top Affiliate Notice Banner -->
+    <div class="bg-gradient-to-r from-ocean-900 via-ocean-700 to-ocean-900 text-white text-xs py-2 px-4 text-center font-medium shadow-sm">
+        <span class="inline-flex items-center gap-2">
+            <span class="bg-sun-500 text-slate-900 text-[10px] uppercase font-bold px-2 py-0.5 rounded-full">Exclusief</span>
+            Ontvang tot 15% Long-Stay Korting &amp; Gegarandeerde High-Speed Wifi via Onze LIVVO Partner Links!
+        </span>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-ocean-600 to-sun-500 flex items-center justify-center text-white font-black text-xl shadow-md">
+                        CS
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-xl text-slate-900 tracking-tight">Canary<span class="text-ocean-600">Stays</span></span>
+                        <span class="block text-[10px] font-semibold text-slate-400 uppercase tracking-widest">LIVVO Maspalomas Hub</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8 text-sm font-semibold text-slate-600">
+                    <a href="#hotels" class="hover:text-ocean-600 transition">Hotels Selectie</a>
+                    <a href="#calculator" class="hover:text-ocean-600 transition">Long-Stay Calculator</a>
+                    <a href="#workation" class="hover:text-ocean-600 transition">Remote Work &amp; Gezin</a>
+                    <a href="#reviews" class="hover:text-ocean-600 transition">Ervaringen</a>
+                </div>
+
+                <!-- Action Button -->
+                <div class="hidden sm:block">
+                    <a href="#calculator" class="bg-gradient-to-r from-sun-500 to-sun-600 hover:from-sun-600 hover:to-sun-600 text-slate-900 font-bold px-5 py-2.5 rounded-xl shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5 text-sm inline-flex items-center gap-2">
+                        <i class="fa-solid fa-bolt text-slate-900"></i> Zoek Besparingen
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-slate-900 focus:outline-none p-2">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-3">
+            <a href="#hotels" class="block font-medium text-slate-700 hover:text-ocean-600 py-1">Hotels Selectie</a>
+            <a href="#calculator" class="block font-medium text-slate-700 hover:text-ocean-600 py-1">Long-Stay Calculator</a>
+            <a href="#workation" class="block font-medium text-slate-700 hover:text-ocean-600 py-1">Remote Work &amp; Gezin</a>
+            <a href="#reviews" class="block font-medium text-slate-700 hover:text-ocean-600 py-1">Ervaringen</a>
+            <a href="#calculator" class="block w-full text-center bg-sun-500 text-slate-900 font-bold py-2.5 rounded-xl">Zoek Besparingen</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-bg text-white relative py-20 lg:py-28 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-5xl mx-auto text-center">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-md text-sun-400 text-xs font-bold uppercase tracking-wider mb-6 border border-white/30">
+                <i class="fa-solid fa-sun"></i> Maspalomas, Gran Canaria
+            </span>
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight mb-6">
+                Werken in de Zon. <br class="hidden sm:block"/>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-sun-400 via-amber-200 to-white">
+                    Vrijheid voor Jouw Gezin.
+                </span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-200 font-normal max-w-3xl mx-auto mb-10 leading-relaxed">
+                Ontdek de top-rated **LIVVO Resorts** in Maspalomas met geteste glasvezel wifi, ruime gezinsappartementen en directe toegang tot de iconische duinen. 
+            </p>
+
+            <!-- Search & Filter Card -->
+            <div class="glass-card rounded-2xl p-4 sm:p-6 text-slate-800 shadow-2xl max-w-4xl mx-auto text-left">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Target Group -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Doelgroep</label>
+                        <select id="filter-type" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 focus:ring-2 focus:ring-ocean-500 focus:outline-none">
+                            <option value="all">Alle Reizigers</option>
+                            <option value="remote">Remote Workers / Nomads</option>
+                            <option value="family">Gezinnen met Kinderen</option>
+                        </select>
+                    </div>
+
+                    <!-- Location Preference -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Ligging</label>
+                        <select id="filter-location" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 focus:ring-2 focus:ring-ocean-500 focus:outline-none">
+                            <option value="all">Heel Maspalomas</option>
+                            <option value="dunes">Direct aan de Duinen</option>
+                            <option value="quiet">Rustig &amp; Groen Park</option>
+                        </select>
+                    </div>
+
+                    <!-- Minimum Stay -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Verblijfsduur</label>
+                        <select id="filter-duration" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 focus:ring-2 focus:ring-ocean-500 focus:outline-none">
+                            <option value="short">1 - 2 Weken</option>
+                            <option value="long" selected>Long-stay (3+ Weken)</option>
+                        </select>
+                    </div>
+
+                    <!-- Search Button -->
+                    <div class="flex items-end">
+                        <button onclick="applyFilters()" class="w-full bg-ocean-600 hover:bg-ocean-700 text-white font-bold py-2.5 px-4 rounded-xl shadow transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-magnifying-glass"></i> Toon Deals
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hotels Showcase Section -->
+    <section id="hotels" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h2 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
+                Geselecteerde Hotels in Maspalomas
+            </h2>
+            <p class="text-slate-600 mt-2 max-w-2xl mx-auto">
+                Onze onafhankelijk geteste resorts met optimale voorzieningen voor zowel schermtijd als ontspanning.
+            </p>
+        </div>
+
+        <!-- Cards Grid -->
+        <div id="hotel-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <!-- Hotel Card 1: LIVVO Dunamar -->
+            <div class="hotel-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-lg hover:shadow-xl transition flex flex-col" data-type="remote" data-location="dunes">
+                <div class="relative h-56 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80" alt="LIVVO Hotel Dunamar" class="w-full h-full object-cover transform hover:scale-105 transition duration-500">
+                    <span class="absolute top-3 left-3 bg-ocean-900/80 backdrop-blur-md text-white text-xs font-bold px-3 py-1 rounded-full">
+                        <i class="fa-solid fa-star text-sun-400"></i> Top Keuze Remote Work
+                    </span>
+                    <span class="absolute bottom-3 right-3 bg-white/90 backdrop-blur-md text-slate-900 text-xs font-black px-2.5 py-1 rounded-lg">
+                        120 Mbps Wifi
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-xl font-bold text-slate-900">LIVVO Hotel Dunamar</h3>
+                            <span class="text-xs font-bold bg-green-100 text-green-800 px-2 py-0.5 rounded">8.9 / 10</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-3"><i class="fa-solid fa-location-dot text-rose-500"></i> Direct aan de duinen van Maspalomas</p>
+                        <p class="text-sm text-slate-600 mb-4 line-clamp-2">
+                            Spectaculair uitzicht over de Atlantische Oceaan. Uitstekende werkplekken op de kamers en rustige loungezones met superieure glasvezelverbinding.
+                        </p>
+                        
+                        <!-- Badges -->
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="text-[11px] font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md"><i class="fa-solid fa-wifi text-ocean-600"></i> Fiber Internet</span>
+                            <span class="text-[11px] font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md"><i class="fa-solid fa-person-swimming text-ocean-600"></i> 3 Zwembaden</span>
+                            <span class="text-[11px] font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md"><i class="fa-solid fa-briefcase text-ocean-600"></i> Werkbureau</span>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-slate-100 pt-4 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-400 block">Vanaf</span>
+                            <span class="text-xl font-black text-slate-900">€ 115</span> <span class="text-xs text-slate-500">/ nacht</span>
+                        </div>
+                        <button onclick="openAffiliateModal('LIVVO Hotel Dunamar', 'https://www.booking.com')" class="bg-sun-500 hover:bg-sun-600 text-slate-900 font-bold px-4 py-2 rounded-xl text-sm shadow transition">
+                            Bekijk Beschikbaarheid <i class="fa-solid fa-arrow-right text-xs ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hotel Card 2: LIVVO Koala Garden -->
+            <div class="hotel-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-lg hover:shadow-xl transition flex flex-col" data-type="family" data-location="quiet">
+                <div class="relative h-56 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=800&q=80" alt="LIVVO Koala Garden" class="w-full h-full object-cover transform hover:scale-105 transition duration-500">
+                    <span class="absolute top-3 left-3 bg-sun-600/90 backdrop-blur-md text-white text-xs font-bold px-3 py-1 rounded-full">
+                        <i class="fa-solid fa-child"></i> Favoriet voor Gezinnen
+                    </span>
+                    <span class="absolute bottom-3 right-3 bg-white/90 backdrop-blur-md text-slate-900 text-xs font-black px-2.5 py-1 rounded-lg">
+                        Gezinsappartementen
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-xl font-bold text-slate-900">LIVVO Koala Garden</h3>
+                            <span class="text-xs font-bold bg-green-100 text-green-800 px-2 py-0.5 rounded">8.7 / 10</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-3"><i class="fa-solid fa-location-dot text-rose-500"></i> Maspalomas Campo de Golf</p>
+                        <p class="text-sm text-slate-600 mb-4 line-clamp-2">
+                            Prachtig groen resort met diverse kinderzwembaden, aparte slaapkamers en volledige keukens. Perfect voor langdurig gezinsverblijf.
+                        </p>
+                        
+                        <!-- Badges -->
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="text-[11px] font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md"><i class="fa-solid fa-water text-ocean-600"></i> Kinderbad</span>
+                            <span class="text-[11px] font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md"><i class="fa-solid fa-kitchen-set text-ocean-600"></i> Eigen Keuken</span>
+                            <span class="text-[11px] font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md"><i class="fa-solid fa-tree text-ocean-600"></i> Rustige Buurt</span>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-slate-100 pt-4 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-400 block">Vanaf</span>
+                            <span class="text-xl font-black text-slate-900">€ 95</span> <span class="text-xs text-slate-500">/ nacht</span>
+                        </div>
+                        <button onclick="openAffiliateModal('LIVVO Koala Garden', 'https://www.booking.com')" class="bg-sun-500 hover:bg-sun-600 text-slate-900 font-bold px-4 py-2 rounded-xl text-sm shadow transition">
+                            Bekijk Beschikbaarheid <i class="fa-solid fa-arrow-right text-xs ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hotel Card 3: LIVVO Valle Taurito -->
+            <div class="hotel-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-lg hover:shadow-xl transition flex flex-col" data-type="family" data-location="quiet">
+                <div class="relative h-56 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800&q=80" alt="LIVVO Valle Taurito" class="w-full h-full object-cover transform hover:scale-105 transition duration-500">
+                    <span class="absolute top-3 left-3 bg-emerald-600/90 backdrop-blur-md text-white text-xs font-bold px-3 py-1 rounded-full">
+                        <i class="fa-solid fa-water-ladders"></i> Inclusief Waterpark
+                    </span>
+                    <span class="absolute bottom-3 right-3 bg-white/90 backdrop-blur-md text-slate-900 text-xs font-black px-2.5 py-1 rounded-lg">
+                        All-Inclusive Optie
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-xl font-bold text-slate-900">LIVVO Valle Taurito</h3>
+                            <span class="text-xs font-bold bg-green-100 text-green-800 px-2 py-0.5 rounded">8.6 / 10</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-3"><i class="fa-solid fa-location-dot text-rose-500"></i> Taurito Vallei (Nabij Maspalomas)</p>
+                        <p class="text-sm text-slate-600 mb-4 line-clamp-2">
+                            Inclusief onbeperkt toegang tot het grote Lago Taurito waterpark. Ideaal voor ouders die in alle rust willen werken terwijl de kids spelen.
+                        </p>
+                        
+                        <!-- Badges -->
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="text-[11px] font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md"><i class="fa-solid fa-umbrella-beach text-ocean-600"></i> Waterpark</span>
+                            <span class="text-[11px] font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md"><i class="fa-solid fa-utensils text-ocean-600"></i> All-In Mogelijk</span>
+                            <span class="text-[11px] font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md"><i class="fa-solid fa-spa text-ocean-600"></i> Wellness &amp; Spa</span>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-slate-100 pt-4 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-400 block">Vanaf</span>
+                            <span class="text-xl font-black text-slate-900">€ 130</span> <span class="text-xs text-slate-500">/ nacht</span>
+                        </div>
+                        <button onclick="openAffiliateModal('LIVVO Valle Taurito', 'https://www.booking.com')" class="bg-sun-500 hover:bg-sun-600 text-slate-900 font-bold px-4 py-2 rounded-xl text-sm shadow transition">
+                            Bekijk Beschikbaarheid <i class="fa-solid fa-arrow-right text-xs ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Interactive Long-Stay Calculator Section -->
+    <section id="calculator" class="py-16 bg-gradient-to-br from-ocean-900 via-slate-900 to-ocean-950 text-white relative overflow-hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-10">
+                <span class="text-sun-400 text-xs font-bold uppercase tracking-wider">Bereken Je Besparing</span>
+                <h2 class="text-3xl sm:text-4xl font-black tracking-tight mt-1">
+                    Long-Stay &amp; Workation Rekenmodule
+                </h2>
+                <p class="text-slate-300 mt-2 text-sm sm:text-base">
+                    Zie direct hoeveel je bespaart bij een langer verblijf in Maspalomas ten opzichte van korte vakanties.
+                </p>
+            </div>
+
+            <div class="glass-card bg-slate-800/80 border border-slate-700 rounded-2xl p-6 sm:p-8 text-slate-100 shadow-2xl">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    
+                    <!-- Controls -->
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 uppercase mb-2">Kies LIVVO Hotel</label>
+                            <select id="calc-hotel" onchange="calculateSavings()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm font-semibold text-white focus:ring-2 focus:ring-sun-500 focus:outline-none">
+                                <option value="115">LIVVO Hotel Dunamar (€ 115 / nacht)</option>
+                                <option value="95">LIVVO Koala Garden (€ 95 / nacht)</option>
+                                <option value="130">LIVVO Valle Taurito (€ 130 / nacht)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-slate-300 uppercase mb-2">
+                                <span>Aantal Nachten</span>
+                                <span id="nights-val" class="text-sun-400 font-extrabold text-sm">21 nachten (3 Weken)</span>
+                            </div>
+                            <input id="calc-nights" type="range" min="7" max="60" value="21" step="7" oninput="calculateSavings()" class="w-full accent-sun-500 cursor-pointer">
+                            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                                <span>1 Week</span>
+                                <span>1 Maand</span>
+                                <span>2 Maanden</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 uppercase mb-2">Extra Opties</label>
+                            <div class="space-y-2">
+                                <label class="flex items-center gap-2 text-sm cursor-pointer">
+                                    <input type="checkbox" id="opt-wifi" checked onchange="calculateSavings()" class="rounded text-sun-500 focus:ring-0">
+                                    <span>Gegarandeerd High-Speed Werkstation Pass (+€0)</span>
+                                </label>
+                                <label class="flex items-center gap-2 text-sm cursor-pointer">
+                                    <input type="checkbox" id="opt-kids" onchange="calculateSavings()" class="rounded text-sun-500 focus:ring-0">
+                                    <span>Kids Unlimited Waterpark / Club Pass (+€8/dag)</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Output Box -->
+                    <div class="bg-gradient-to-br from-slate-900 to-ocean-950 p-6 rounded-xl border border-slate-700/80 text-center flex flex-col justify-between h-full">
+                        <div>
+                            <span class="text-xs font-semibold text-slate-400 uppercase tracking-widest block mb-1">Geschatte Totaalprijs</span>
+                            <div id="total-price" class="text-4xl sm:text-5xl font-black text-white my-2">€ 2.173</div>
+                            <div class="inline-block bg-emerald-500/20 text-emerald-400 text-xs font-bold px-3 py-1 rounded-full border border-emerald-500/30 mb-4">
+                                <i class="fa-solid fa-piggy-bank mr-1"></i> Je bespaart <span id="discount-val">€ 385</span> met Long-Stay korting!
+                            </div>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                Inclusief gratis annuleren, snelle wifi garantie en toegang tot alle faciliteiten.
+                            </p>
+                        </div>
+
+                        <button onclick="triggerAffiliateAction()" class="mt-6 w-full bg-gradient-to-r from-sun-500 to-sun-600 hover:from-sun-600 hover:to-sun-600 text-slate-900 font-extrabold py-3 px-6 rounded-xl shadow-lg transition transform hover:-translate-y-0.5 text-sm flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-lock text-slate-900"></i> Claim Deze Long-Stay Deal
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Workation & Family Breakdown -->
+    <section id="workation" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h2 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
+                Waarom Maspalomas de Perfecte Keuze is
+            </h2>
+            <p class="text-slate-600 mt-2 max-w-2xl mx-auto">
+                Geen keuzestress meer tussen je carrière en de ontplooiing van je kinderen.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Remote Worker Box -->
+            <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-md flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 bg-ocean-100 text-ocean-600 rounded-xl flex items-center justify-center text-xl font-bold mb-6">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Voor de Remote Worker &amp; Academicus</h3>
+                    <ul class="space-y-3 text-sm text-slate-600 mb-6">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-green-500 mt-1"></i>
+                            <span><strong>0 Uur Tijdverschil:</strong> Werk moeiteloos in de Nederlandse of Europese tijdzone zonder nachtelijke calls.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-green-500 mt-1"></i>
+                            <span><strong>Getest Glasvezel:</strong> Alle LIVVO tophotels zijn voorzien van stabiele wifi voor videovergaderingen en grote databestanden.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-green-500 mt-1"></i>
+                            <span><strong>Inspirerende Omgeving:</strong> Werk 's ochtends op je balkon met zicht op de oceaan of de duinen.</span>
+                        </li>
+                    </ul>
+                </div>
+                <a href="#hotels" class="text-ocean-600 font-bold text-sm inline-flex items-center hover:underline">
+                    Bekijk werkplek-friendly hotels <i class="fa-solid fa-chevron-right text-xs ml-1"></i>
+                </a>
+            </div>
+
+            <!-- Family Box -->
+            <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-md flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center text-xl font-bold mb-6">
+                        <i class="fa-solid fa-people-roof"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Voor Jouw Gezin</h3>
+                    <ul class="space-y-3 text-sm text-slate-600 mb-6">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-green-500 mt-1"></i>
+                            <span><strong>Ruimte om te Spelen:</strong> Ruime familiekamers, verwarmde kinderbaden en zandstranden direct voor de deur.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-green-500 mt-1"></i>
+                            <span><strong>Spaanse Onderwijssfeer:</strong> Spanje staat bekend om de ontspannen, kindvriendelijke cultuur waarin kinderen alle ruimte krijgen.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-green-500 mt-1"></i>
+                            <span><strong>Gezond Klimaat:</strong> Het hele jaar door 22-28°C, schone zeelucht en een actieve buitencultuur.</span>
+                        </li>
+                    </ul>
+                </div>
+                <a href="#hotels" class="text-amber-600 font-bold text-sm inline-flex items-center hover:underline">
+                    Bekijk gezinsresorts <i class="fa-solid fa-chevron-right text-xs ml-1"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-16 bg-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
+                    Ervaringen van Andere Gezinnen &amp; Nomads
+                </h2>
+                <p class="text-slate-600 mt-2">Lees hoe anderen hun verblijf in LIVVO Maspalomas hebben ervaren.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Review 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <div class="flex items-center gap-1 text-sun-500 text-sm mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-sm text-slate-700 italic mb-4">
+                        "Als universitair docent kon ik vier weken lang vanuit LIVVO Dunamar online colleges geven. De wifisnelheid was vlekkeloos en mijn kinderen vonden het zwembad geweldig!"
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 bg-ocean-600 text-white rounded-full font-bold flex items-center justify-center text-xs">
+                            DR
+                        </div>
+                        <div>
+                            <span class="block text-xs font-bold text-slate-900">Drs. R. van Dijk</span>
+                            <span class="block text-[10px] text-slate-500">Verblijf: 4 weken in LIVVO Dunamar</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <div class="flex items-center gap-1 text-sun-500 text-sm mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-sm text-slate-700 italic mb-4">
+                        "LIVVO is een absolute verademing met twee kleine kinderen. Rustig overdag zodat ik kon werken op de patio, en prima kinderanimatie."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 bg-amber-600 text-white rounded-full font-bold flex items-center justify-center text-xs">
+                            S&amp;M
+                        </div>
+                        <div>
+                            <span class="block text-xs font-bold text-slate-900">Sander &amp; Marieke</span>
+                            <span class="block text-[10px] text-slate-500">Verblijf: 3 weken in Koala Garden</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <div class="flex items-center gap-1 text-sun-500 text-sm mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-sm text-slate-700 italic mb-4">
+                        "Via deze site de long-stay korting geclaimd. De overgang naar Gran Canaria was voor ons gezin de beste beslissing van dit jaar."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 bg-emerald-600 text-white rounded-full font-bold flex items-center justify-center text-xs">
+                            LM
+                        </div>
+                        <div>
+                            <span class="block text-xs font-bold text-slate-900">Lisa M.</span>
+                            <span class="block text-[10px] text-slate-500">Verblijf: 2 maanden Workation</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking / Affiliate Modal -->
+    <div id="affiliate-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 text-center shadow-2xl relative animate-fade-in">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 p-1">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="w-14 h-14 bg-ocean-100 text-ocean-600 rounded-full flex items-center justify-center text-2xl mx-auto mb-4">
+                <i class="fa-solid fa-plane-departure"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">Je wordt doorverwezen naar onze Partner</h3>
+            <p id="modal-hotel-name" class="text-sm font-semibold text-ocean-600 mb-4">LIVVO Hotel Dunamar</p>
+            <p class="text-xs text-slate-600 mb-6 leading-relaxed">
+                Wij sturen je veilig door naar Booking.com om de meest actuele kamers en Long-Stay kortingen te bekijken. Je boekt rechtstreeks tegen de laagste prijsgarantie.
+            </p>
+            <div class="space-y-3">
+                <a id="modal-redirect-btn" href="#" target="_blank" rel="noopener" class="block w-full bg-sun-500 hover:bg-sun-600 text-slate-900 font-extrabold py-3 rounded-xl shadow transition text-sm">
+                    Ga naar Booking.com Deals <i class="fa-solid fa-external-link ml-1"></i>
+                </a>
+                <button onclick="closeModal()" class="block w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2 rounded-xl text-xs">
+                    Sluiten
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Live Social Proof Toast -->
+    <div id="toast" class="fixed bottom-4 left-4 z-50 bg-slate-900 text-white p-4 rounded-xl shadow-2xl border border-slate-700 max-w-sm hidden flex items-center gap-3 transition-all duration-300">
+        <div class="w-3 h-3 bg-green-500 rounded-full animate-ping"></div>
+        <div>
+            <p class="text-xs font-bold text-white">Zojuist geboekt!</p>
+            <p class="text-[11px] text-slate-300">Iemand uit Utrecht boekte 21 nachten in <span class="font-bold text-sun-400">LIVVO Dunamar</span>.</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8 text-sm">
+                <div>
+                    <span class="font-bold text-white text-lg block mb-3">CanaryStays</span>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Jouw onafhankelijke affiliate- en inspiratiegids voor werken, leven en genieten op de Canarische Eilanden.
+                    </p>
+                </div>
+                <div>
+                    <span class="font-bold text-white block mb-3">Populaire LIVVO Hotels</span>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#hotels" class="hover:text-white transition">LIVVO Hotel Dunamar</a></li>
+                        <li><a href="#hotels" class="hover:text-white transition">LIVVO Koala Garden</a></li>
+                        <li><a href="#hotels" class="hover:text-white transition">LIVVO Valle Taurito</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <span class="font-bold text-white block mb-3">Thema's</span>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#workation" class="hover:text-white transition">Remote Work Gids</a></li>
+                        <li><a href="#workation" class="hover:text-white transition">Gezinsvakantie Maspalomas</a></li>
+                        <li><a href="#calculator" class="hover:text-white transition">Long-Stay Bespaar-Calculator</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <span class="font-bold text-white block mb-3">Affiliate Transparantie</span>
+                    <p class="text-[11px] text-slate-500 leading-relaxed">
+                        CanaryStays neemt deel aan partnerprogramma's van o.a. Booking.com en TUI. Wanneer je via onze links boekt, ontvangen wij een kleine commissie zonder dat het jou iets extra's kost.
+                    </p>
+                </div>
+            </div>
+            <div class="border-t border-slate-900 pt-6 text-center text-xs text-slate-600">
+                &copy; 2026 CanaryStays - Maspalomas LIVVO Hotels Hub. Alle rechten voorbehouden.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript Logic -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Filter Logic
+        function applyFilters() {
+            const typeFilter = document.getElementById('filter-type').value;
+            const locationFilter = document.getElementById('filter-location').value;
+            const cards = document.querySelectorAll('.hotel-card');
+
+            cards.forEach(card => {
+                const cardType = card.getAttribute('data-type');
+                const cardLocation = card.getAttribute('data-location');
+
+                let showType = (typeFilter === 'all' || cardType === typeFilter);
+                let showLocation = (locationFilter === 'all' || cardLocation === locationFilter);
+
+                if (showType && showLocation) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Long-Stay Calculator Logic
+        function calculateSavings() {
+            const basePrice = parseInt(document.getElementById('calc-hotel').value);
+            const nights = parseInt(document.getElementById('calc-nights').value);
+            const optKids = document.getElementById('opt-kids').checked;
+
+            document.getElementById('nights-val').innerText = `${nights} nachten (${Math.round(nights / 7)} Weken)`;
+
+            let totalPrice = basePrice * nights;
+            if (optKids) {
+                totalPrice += (8 * nights);
+            }
+
+            // Long Stay Discount Calculation (15% for > 14 nights)
+            let discount = 0;
+            if (nights >= 14) {
+                discount = Math.round(totalPrice * 0.15);
+                totalPrice -= discount;
+            }
+
+            document.getElementById('total-price').innerText = `€ ${totalPrice.toLocaleString('nl-NL')}`;
+            document.getElementById('discount-val').innerText = `€ ${discount.toLocaleString('nl-NL')}`;
+        }
+
+        // Modal Logic
+        function openAffiliateModal(hotelName, partnerUrl) {
+            document.getElementById('modal-hotel-name').innerText = hotelName;
+            document.getElementById('modal-redirect-btn').href = partnerUrl;
+            document.getElementById('affiliate-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('affiliate-modal').classList.add('hidden');
+        }
+
+        function triggerAffiliateAction() {
+            const hotelSelect = document.getElementById('calc-hotel');
+            const selectedHotel = hotelSelect.options[hotelSelect.selectedIndex].text.split('(')[0];
+            openAffiliateModal(selectedHotel, 'https://www.booking.com');
+        }
+
+        // Trigger initial calculation
+        calculateSavings();
+
+        // Simulated Social Proof Toast
+        setTimeout(() => {
+            const toast = document.getElementById('toast');
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 6000);
+        }, 4000);
+    </script>
+</body>
+</html>
